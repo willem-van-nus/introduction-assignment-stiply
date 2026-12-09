@@ -19,6 +19,21 @@ describe("half-open booking intervals", () => {
     });
   });
 
+  it("rejects impossible calendar dates", () => {
+    const store = createBookingStore(":memory:");
+
+    expect(store.create({
+      roomId: "room-a",
+      requesterId: "user-1",
+      startUtc: "2026-02-30T10:00:00Z",
+      endUtc: "2026-02-30T11:00:00Z",
+      idempotencyKey: "impossible-date",
+    })).toMatchObject({
+      status: "invalid",
+      code: "INVALID_INPUT",
+    });
+  });
+
   it("detects overlapping intervals", () => {
     expect(overlaps(
       "2026-12-09T10:00:00Z",
