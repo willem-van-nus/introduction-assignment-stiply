@@ -9,36 +9,38 @@ return new class extends Migration
 {
     public function up(): void
     {
+        Schema::create('users', function (Blueprint $table): void {
+            $table->id();
+            $table->string('slug')->unique();
+            $table->string('name');
+        });
+
         Schema::create('rooms', function (Blueprint $table): void {
-            $table->string('id')->primary();
+            $table->id();
+            $table->string('slug')->unique();
             $table->string('name');
             $table->unsignedInteger('capacity');
         });
 
         Schema::create('bookings', function (Blueprint $table): void {
-            $table->uuid('id')->primary();
-            $table->string('room_id');
-            $table->string('requester_id');
+            $table->id();
+            $table->unsignedBigInteger('room_id');
+            $table->unsignedBigInteger('requester_id');
             $table->string('start_utc');
             $table->string('end_utc');
             $table->string('status')->default('Confirmed');
             $table->string('idempotency_key')->unique();
             $table->foreign('room_id')->references('id')->on('rooms');
+            $table->foreign('requester_id')->references('id')->on('users');
             $table->index(['room_id', 'start_utc', 'end_utc']);
         });
 
         Schema::create('idempotency_requests', function (Blueprint $table): void {
             $table->string('idempotency_key')->primary();
             $table->string('request_hash');
-            $table->uuid('booking_id');
+            $table->unsignedBigInteger('booking_id');
             $table->foreign('booking_id')->references('id')->on('bookings');
         });
-
-        DB::table('rooms')->insert([
-            ['id' => 'room-a', 'name' => 'Room A', 'capacity' => 8],
-            ['id' => 'room-b', 'name' => 'Room B', 'capacity' => 12],
-            ['id' => 'room-c', 'name' => 'Room C', 'capacity' => 6],
-        ]);
 
         if (DB::getDriverName() === 'sqlite') {
             DB::unprepared(<<<'SQL'
@@ -83,5 +85,6 @@ return new class extends Migration
         Schema::dropIfExists('idempotency_requests');
         Schema::dropIfExists('bookings');
         Schema::dropIfExists('rooms');
+        Schema::dropIfExists('users');
     }
 };

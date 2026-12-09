@@ -18,6 +18,12 @@ docker exec -it interview-app-1 php artisan test
 
 Tests use the in-memory SQLite database configured in `phpunit.xml`, so they do not modify the persistent app database.
 
+The database schema is created by a single migration. To add the example rooms and bookings, run:
+
+```bash
+docker compose exec app php artisan db:seed
+```
+
 | Method | Path | Purpose |
 | --- | --- | --- |
 | `GET` | `/health` | Health check |
@@ -26,6 +32,8 @@ Tests use the in-memory SQLite database configured in `phpunit.xml`, so they do 
 | `POST` | `/bookings` | Create a confirmed booking |
 
 `POST /bookings` requires an `Idempotency-Key` header and a JSON body with `roomId`, `requesterId`, `startUtc`, and `endUtc`. `startUtc` and `endUtc` are ISO UTC timestamps. Overlapping active bookings return `409` with `ROOM_TIME_CONFLICT`; back-to-back intervals are allowed.
+
+Room records expose an auto-incrementing numeric `id` and their stable `slug` (for example, `room-a`). Users also have integer IDs and unique slugs. Booking requests use room and user slugs as `roomId` and `requesterId`; booking responses return the integer foreign keys in those fields and include `roomSlug` and `requesterSlug`. Booking IDs are auto-incrementing integers.
 
 A way to interview developer candidates with AI-assisted design and implementation, while keeping a full log of every question and answer. You use the log to talk through the candidate's reasoning in person afterwards.
 

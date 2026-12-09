@@ -24,4 +24,4 @@ ENV DB_DATABASE=/app/database/database.sqlite
 
 EXPOSE 8000
 
-CMD ["sh", "-c", "mkdir -p \"$(dirname \"$DB_DATABASE\")\" && touch \"$DB_DATABASE\" && php artisan migrate --force --no-interaction && exec php artisan serve --host=0.0.0.0 --port=8000"]
+CMD ["sh", "-c", "mkdir -p \"$(dirname \"$DB_DATABASE\")\" && touch \"$DB_DATABASE\" && php artisan migrate --force --no-interaction && exec php artisan serve --no-reload --host=0.0.0.0 --port=8000"]
