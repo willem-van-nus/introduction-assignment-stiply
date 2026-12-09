@@ -38,6 +38,12 @@ export function validateCreateBookingInput(input: CreateBookingInput): string | 
     return "roomId, requesterId, and idempotencyKey are required";
   }
 
+  const isoUtcPattern =
+    /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$/;
+  if (!isoUtcPattern.test(input.startUtc) || !isoUtcPattern.test(input.endUtc)) {
+    return "startUtc and endUtc must include an explicit UTC offset or Z";
+  }
+
   const start = Date.parse(input.startUtc);
   const end = Date.parse(input.endUtc);
   if (!Number.isFinite(start) || !Number.isFinite(end)) {

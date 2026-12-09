@@ -4,6 +4,21 @@ import { createBookingStore } from "../src/booking-store.js";
 import { createApp } from "../src/api.js";
 
 describe("half-open booking intervals", () => {
+  it("rejects timezone-less timestamps", () => {
+    const store = createBookingStore(":memory:");
+
+    expect(store.create({
+      roomId: "room-a",
+      requesterId: "user-1",
+      startUtc: "2026-12-09T10:00:00",
+      endUtc: "2026-12-09T11:00:00",
+      idempotencyKey: "timezone-less",
+    })).toMatchObject({
+      status: "invalid",
+      code: "INVALID_INPUT",
+    });
+  });
+
   it("detects overlapping intervals", () => {
     expect(overlaps(
       "2026-12-09T10:00:00Z",
