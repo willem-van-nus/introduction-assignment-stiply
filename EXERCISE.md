@@ -59,7 +59,7 @@ The organization has exactly three meeting rooms: **Room A**, **Room B**, and **
 
 ## Preferred technology
 
-Use TypeScript, Node.js, and Vitest. You may choose a different language or stack if you prefer.
+Use PHP, Laravel, and PHPUnit. You may choose a different language or stack if you prefer.
 
 ## Deliverables
 

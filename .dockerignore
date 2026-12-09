@@ -1,0 +1,11 @@
+.git
+.env
+.phpunit.cache
+bootstrap/cache/*.php
+backup
+dist
+node_modules
+vendor
+/storage/app/*.sqlite
+/storage/logs/*
+!/storage/logs/.gitignore

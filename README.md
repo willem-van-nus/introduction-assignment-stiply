@@ -2,16 +2,21 @@
 
 ## Meeting room booking API
 
-The core implementation is a TypeScript HTTP API backed by SQLite.
+The core implementation is a Laravel HTTP API backed by SQLite and run in Docker. The earlier TypeScript implementation is preserved in `backup/typescript/`.
 
-Run locally:
+Run the local testing app:
 
 ```bash
-npm install
-npm run dev
+docker compose up --build
 ```
 
-The API listens on `http://localhost:3000`. Set `PORT` or `DATABASE_PATH` to override the defaults.
+Requires Docker with Compose. The API listens on `http://localhost:3000`; its SQLite data persists in the `app-data` Docker volume. The container includes Composer development dependencies and PHPUnit. Run the suite with:
+
+```bash
+docker exec -it interview-app-1 php artisan test
+```
+
+Tests use the in-memory SQLite database configured in `phpunit.xml`, so they do not modify the persistent app database.
 
 | Method | Path | Purpose |
 | --- | --- | --- |
@@ -33,7 +38,7 @@ A way to interview developer candidates with AI-assisted design and implementati
 ```
 
 - The Copilot CLI skills `grill-with-docs`, `implement` and `code-review` must be installed.
-- `EXERCISE.md` contains a public example: a meeting-room booking service with asynchronous behavior. The default stack is TypeScript with Vitest, but the candidate may switch.
+- `EXERCISE.md` contains a public example: a meeting-room booking service with asynchronous behavior. The default stack is PHP/Laravel with PHPUnit, but the candidate may switch.
 - The example and its topic list are public. Adapt or replace them if your interview requires an undisclosed exercise.
 
 ## Run a session
@@ -106,7 +111,7 @@ Een manier om ontwikkelaarskandidaten te interviewen met AI-ondersteund ontwerp 
 ## Voordat je begint
 
 - De Copilot CLI-skills `grill-with-docs`, `implement` en `code-review` moeten geïnstalleerd zijn.
-- `EXERCISE.md` bevat een openbaar voorbeeld: een vergaderruimteboekingsservice met asynchroon gedrag. De standaardstack is TypeScript met Vitest, maar de kandidaat mag wisselen.
+- `EXERCISE.md` bevat een openbaar voorbeeld: een vergaderruimteboekingsservice met asynchroon gedrag. De standaardstack is PHP/Laravel met PHPUnit, maar de kandidaat mag wisselen.
 - Het voorbeeld en de onderwerpenlijst zijn openbaar. Pas ze aan of vervang ze als je interview een niet-openbare opdracht vereist.
 
 ## Een sessie uitvoeren

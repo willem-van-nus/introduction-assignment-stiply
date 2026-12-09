@@ -9,6 +9,8 @@ shellcheck:
 
 test:
   stage: test
-  image: bash:5
+  image: composer:2
   script:
+    - composer install --no-interaction --prefer-dist
+    - php artisan test
     - bash tests/new-session.test.sh
