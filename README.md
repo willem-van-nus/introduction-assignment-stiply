@@ -1,5 +1,27 @@
 # Dev Interview
 
+## Meeting room booking API
+
+The core implementation is a TypeScript HTTP API backed by SQLite.
+
+Run locally:
+
+```bash
+npm install
+npm run dev
+```
+
+The API listens on `http://localhost:3000`. Set `PORT` or `DATABASE_PATH` to override the defaults.
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `GET` | `/health` | Health check |
+| `GET` | `/rooms` | List rooms |
+| `GET` | `/bookings?roomId=room-a` | List active bookings, optionally for a room |
+| `POST` | `/bookings` | Create a confirmed booking |
+
+`POST /bookings` requires an `Idempotency-Key` header and a JSON body with `roomId`, `requesterId`, `startUtc`, and `endUtc`. `startUtc` and `endUtc` are ISO UTC timestamps. Overlapping active bookings return `409` with `ROOM_TIME_CONFLICT`; back-to-back intervals are allowed.
+
 A way to interview developer candidates with AI-assisted design and implementation, while keeping a full log of every question and answer. You use the log to talk through the candidate's reasoning in person afterwards.
 
 ## Before you start

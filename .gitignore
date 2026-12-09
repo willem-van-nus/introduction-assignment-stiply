@@ -1,3 +1,5 @@
 node_modules/
 names.local.md
 sessions/
+dist/
+meeting-rooms.sqlite
