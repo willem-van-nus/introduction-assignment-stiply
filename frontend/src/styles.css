@@ -1,0 +1,412 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #242a25;
+  background: #f5f6f2;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  --green: #1d5b44;
+  --muted: #788078;
+  --line: #e6e9e2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+select {
+  cursor: pointer;
+}
+
+.page-shell {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 58px 0 32px;
+}
+
+.page-header,
+.section-heading,
+.schedule-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.page-header {
+  margin-bottom: 42px;
+}
+
+.eyebrow {
+  margin: 0 0 9px;
+  color: var(--green);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: inherit;
+}
+
+h1 {
+  margin-bottom: 8px;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  letter-spacing: -0.055em;
+  line-height: 1.15;
+}
+
+h2 {
+  margin-bottom: 0;
+  font-size: 1.28rem;
+  letter-spacing: -0.035em;
+}
+
+h3 {
+  margin-bottom: 4px;
+  font-size: 1rem;
+}
+
+.intro,
+.room-card p,
+.form-hint,
+footer {
+  color: var(--muted);
+}
+
+.intro {
+  margin-bottom: 0;
+}
+
+.refresh-button,
+.filter-label select {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  color: #343c36;
+}
+
+.refresh-button {
+  padding: 10px 16px;
+  font-weight: 600;
+}
+
+.refresh-button:disabled,
+.submit-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.rooms-section {
+  margin-bottom: 35px;
+}
+
+.section-heading {
+  margin-bottom: 16px;
+}
+
+.section-count {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.room-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.room-card,
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: #fff;
+}
+
+.room-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px;
+}
+
+.room-card p {
+  margin-bottom: 0;
+  font-size: 0.86rem;
+}
+
+.room-mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 11px;
+  background: #eaf3ed;
+  color: var(--green);
+  font-family: inherit;
+  font-weight: 800;
+}
+
+.room-mark-1 {
+  background: #f4efdf;
+  color: #9a7734;
+}
+
+.room-mark-2 {
+  background: #e9eef6;
+  color: #516e9a;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.78fr) minmax(0, 1.22fr);
+  align-items: start;
+  gap: 18px;
+}
+
+.panel {
+  padding: 24px;
+}
+
+.panel h2 {
+  margin-bottom: 22px;
+}
+
+.booking-panel form,
+.booking-panel label {
+  display: grid;
+  gap: 8px;
+}
+
+.booking-panel form {
+  gap: 16px;
+}
+
+.booking-panel label {
+  color: #444c46;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.booking-panel input,
+.booking-panel select,
+.filter-label select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #dfe4dc;
+  border-radius: 8px;
+  background: #fff;
+  color: #303832;
+  padding: 10px 11px;
+  font-size: 0.9rem;
+}
+
+.booking-panel input:focus,
+.booking-panel select:focus,
+.filter-label select:focus {
+  border-color: #69a283;
+  outline: 3px solid #e6f2e9;
+}
+
+.time-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.form-hint {
+  margin: -7px 0 0;
+  font-size: 0.78rem;
+}
+
+.submit-button {
+  border: 0;
+  border-radius: 8px;
+  background: var(--green);
+  color: #fff;
+  padding: 12px 16px;
+  font-weight: 700;
+  transition: background 150ms ease;
+}
+
+.submit-button:hover:not(:disabled) {
+  background: #164b37;
+}
+
+.schedule-heading {
+  align-items: flex-end;
+  margin-bottom: 10px;
+}
+
+.schedule-heading h2 {
+  margin-bottom: 0;
+}
+
+.filter-label {
+  width: 130px;
+}
+
+.filter-label select {
+  padding: 8px 10px;
+}
+
+.booking-list {
+  display: grid;
+}
+
+.booking-item {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr auto;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid #edf0eb;
+  padding: 16px 0;
+  font-size: 0.88rem;
+}
+
+.booking-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.booking-time,
+.booking-details {
+  display: grid;
+  gap: 4px;
+}
+
+.booking-time {
+  font-weight: 600;
+}
+
+.booking-end,
+.booking-details span {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.booking-details strong {
+  font-size: 0.87rem;
+}
+
+.status-pill {
+  border-radius: 999px;
+  background: #edf5ef;
+  color: #2b674a;
+  padding: 5px 9px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.empty-state {
+  margin: 20px 0 4px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.message {
+  margin: -20px 0 25px;
+  border: 1px solid;
+  border-radius: 9px;
+  padding: 11px 14px;
+  font-size: 0.9rem;
+}
+
+.error {
+  border-color: #f1c7c2;
+  background: #fff3f1;
+  color: #a33b2f;
+}
+
+.success {
+  border-color: #c9e2cf;
+  background: #eff8f0;
+  color: #27623f;
+}
+
+footer {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 0.78rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 760px) {
+  .page-shell {
+    width: min(100% - 32px, 560px);
+    padding-top: 34px;
+  }
+
+  .page-header {
+    align-items: flex-start;
+    margin-bottom: 32px;
+  }
+
+  .room-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-item {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .status-pill {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 440px) {
+  .page-shell {
+    width: calc(100% - 24px);
+  }
+
+  .panel {
+    padding: 18px;
+  }
+
+  .time-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-item {
+    gap: 9px;
+  }
+}
