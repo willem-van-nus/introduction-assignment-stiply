@@ -1,16 +1,23 @@
 # Interview assignment
 
-## Meeting room booking API
+## Meeting room booking API & frontend
 
-The core implementation is a Laravel HTTP API backed by SQLite and run in Docker.
+The backend implementation is a Laravel HTTP API backed by SQLite and run in Docker.
+The frontend implementation is with React/Vite and run in Docker.
 
-Run the local testing app:
+### Backend
 
 ```bash
+cd backend
 docker compose up --build
+docker exec -t backend-app-1 php artisan migrate
+docker exec -t backend-app-1 php artisan db:seed
 ```
 
-Requires Docker with Compose. The API listens on `http://localhost:3000`; its SQLite data persists in the `app-data` Docker volume. The container includes Composer development dependencies and PHPUnit. Run the suite with:
+- The API listens on `http://localhost:3000`
+- The SQLite data persists in teh `app-data` Docker volume.
+
+To run tests, execute:
 
 ```bash
 docker exec -it backend-app-1 php artisan test
@@ -32,3 +39,12 @@ docker compose exec app php artisan db:seed
 | `POST` | `/bookings` | Create a confirmed booking |
 
 `POST /bookings` requires an `Idempotency-Key` header and a JSON body with `roomId`, `requesterId`, `startUtc`, and `endUtc`. `startUtc` and `endUtc` are ISO UTC timestamps. Overlapping active bookings return `409` with `ROOM_TIME_CONFLICT`; back-to-back intervals are allowed.
+
+### Frontend
+
+```bash
+cd frontend
+docker compose up --build
+```
+
+The frontend listens on `http://localhost:5173`.
