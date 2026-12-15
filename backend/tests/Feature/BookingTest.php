@@ -113,7 +113,8 @@ class BookingTest extends TestCase
 
         $this->createBooking('request-2', 'sam.taylor', '10:30:00', '11:30:00')
             ->assertStatus(409)
-            ->assertJsonPath('code', 'ROOM_TIME_CONFLICT');
+            ->assertJsonPath('code', 'ROOM_TIME_CONFLICT')
+            ->assertJsonPath('message', 'The room is already booked for the requested time');
 
         $this->createBooking('request-3', 'jordan.lee', '11:00:00', '12:00:00')
             ->assertCreated();
