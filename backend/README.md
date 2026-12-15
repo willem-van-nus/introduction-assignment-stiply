@@ -13,7 +13,7 @@ docker compose up --build
 Requires Docker with Compose. The API listens on `http://localhost:3000`; its SQLite data persists in the `app-data` Docker volume. The container includes Composer development dependencies and PHPUnit. Run the suite with:
 
 ```bash
-docker exec -it interview-app-1 php artisan test
+docker exec -it backend-app-1 php artisan test
 ```
 
 Tests use the in-memory SQLite database configured in `phpunit.xml`, so they do not modify the persistent app database.
